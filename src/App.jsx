@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import ForbiddenPage from "./pages/ForbiddenPage.jsx";
@@ -11,10 +11,13 @@ import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import RoleRoute from "./routes/RoleRoute.jsx";
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isLoginPage = pathname === "/login";
+
   return (
     <>
-      <Navbar />
-      <main className="container">
+      {!isLoginPage && <Navbar />}
+      <main className={isLoginPage ? "w-full" : "container"}>
         <Routes>
           {/* Rute Publik (bisa diakses siapa saja) */}
           <Route path="/" element={<HomePage />} />
