@@ -6,7 +6,12 @@ export default function ItemDetailPage() {
   const item = getItemById(id);
 
   if (!item) {
-    return null;
+    return (
+      <section>
+        <h1>Item tidak ditemukan</h1>
+        <Link to="/">Kembali ke katalog</Link>
+      </section>
+    );
   }
 
   return (
